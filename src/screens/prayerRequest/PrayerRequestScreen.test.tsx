@@ -56,7 +56,7 @@ describe("PrayerRequestScreen", () => {
   it("hides the honeypot from the layout and from screen readers", async () => {
     await renderWithFlags(PrayerRequestScreen);
 
-    expect(screen.getByTestId("prayer-request-honeypot")).toHaveStyle({ display: "none" });
+    expect(screen.getByTestId("prayer-request-honeypot", { includeHiddenElements: true })).toHaveStyle({ display: "none" });
     expect(screen.queryByLabelText("Website")).toBeNull();
   });
 
