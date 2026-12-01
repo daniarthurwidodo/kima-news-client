@@ -6,8 +6,8 @@ import { filterKomsels, useKomsels } from "./useKomsels";
 jest.mock("@/screens/community/data/komselApi", () => ({ fetchKomsels: jest.fn() }));
 jest.mock("@/shared/lib/logger", () => ({ logger: { warn: jest.fn() } }));
 
-const BARAT = { id: "1", code: "KS-01", name: "Barat Raya", pic: "Budi", location: "Jakarta Barat" };
-const SELATAN = { id: "2", code: "KS-02", name: "Kasih", pic: "Sari", location: "Selatan" };
+const BARAT = { id: "1", code: "KS-01", name: "Barat Raya", pic: { name: "Budi", mobileNumber: "+6281234567890" }, location: "Jakarta Barat" };
+const SELATAN = { id: "2", code: "KS-02", name: "Kasih", pic: null, location: "Selatan" };
 
 describe("useKomsels", () => {
   beforeEach(() => jest.clearAllMocks());
