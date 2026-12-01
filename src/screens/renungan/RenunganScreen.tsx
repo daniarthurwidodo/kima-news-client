@@ -30,7 +30,7 @@ function RenunganReader() {
   return (
     <ScreenContainer>
       <StackHeader title="Renungan" action={
-        <Button variant="ghost" size="icon" className="h-11 w-11" accessibilityLabel="Pilih tanggal renungan"
+        <Button variant="ghost" size="icon" accessibilityLabel="Pilih tanggal renungan"
           onPress={openCalendar}>
           <Icon as={CalendarDays} size={ICON_SIZE} />
         </Button>

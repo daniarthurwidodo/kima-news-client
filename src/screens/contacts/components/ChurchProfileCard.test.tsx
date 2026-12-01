@@ -19,8 +19,8 @@ const LINK_BUTTONS = [
   ["Buka website", "https://kima.or.id"],
   ["WhatsApp gereja", "https://wa.me/6281234567890"],
 ];
-// sm: too: the kit's icon size shrinks to 36×36 from the sm breakpoint (tablets).
-const MIN_TAP_TARGET_CLASSES = ["h-11", "w-11", "sm:h-11", "sm:w-11"];
+const MIN_TAP_TARGET_CLASSES = ["h-11", "w-11"];
+const SHRINKING_CLASS = /^sm:[hw]-/;
 
 describe("ChurchProfileCard", () => {
   afterEach(() => jest.restoreAllMocks());
@@ -79,6 +79,7 @@ describe("ChurchProfileCard", () => {
     for (const [name] of LINK_BUTTONS) {
       const classNames = String(screen.getByRole("button", { name }).props.className ?? "").split(" ");
       expect(classNames).toEqual(expect.arrayContaining(MIN_TAP_TARGET_CLASSES));
+      expect(classNames.filter((className) => SHRINKING_CLASS.test(className))).toEqual([]);
     }
   });
 });

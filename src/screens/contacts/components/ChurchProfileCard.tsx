@@ -53,13 +53,12 @@ function AddressLine({ address, mapsUrl }: { address: string; mapsUrl: string | 
   );
 }
 
-// 44×44 tap target (style guide: icon-only buttons). sm: too, or the kit's icon size shrinks it on tablets.
 function LinkRow({ links }: { links: LinkButton[] }) {
   const openLink = useOpenLink();
   return (
     <View testID="church-links" className="flex-row flex-wrap gap-1">
       {links.map(({ label, icon, url }) => (
-        <Button key={label} variant="ghost" size="icon" className="h-11 w-11 sm:h-11 sm:w-11" accessibilityLabel={label}
+        <Button key={label} variant="ghost" size="icon" accessibilityLabel={label}
           onPress={() => openLink(url)}>
           <Icon as={icon} size={LINK_ICON_SIZE} className="text-brand-strong" />
         </Button>

@@ -11,7 +11,7 @@ type StepButtonProps = { icon: LucideIcon; label: string; isDisabled?: boolean; 
 
 function StepButton({ icon, label, isDisabled = false, onPress }: StepButtonProps) {
   return (
-    <Button variant="ghost" size="icon" className="h-11 w-11" accessibilityLabel={label} disabled={isDisabled}
+    <Button variant="ghost" size="icon" accessibilityLabel={label} disabled={isDisabled}
       onPress={onPress}>
       <Icon as={icon} size={ICON_SIZE} />
     </Button>
