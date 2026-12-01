@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { itemSchema } from "@/shared/models/http";
-import { ApiError, getJson, postJson } from "./httpClient";
+import { ApiError, FeatureDisabledError, getJson, postJson } from "./httpClient";
 
 const schema = itemSchema(z.object({ id: z.string() }));
 
@@ -38,6 +38,14 @@ describe("httpClient", () => {
     mockFetchResponse(502, "<html>");
 
     await expect(getJson("/things", schema)).rejects.toMatchObject({ status: 502, code: "INTERNAL_ERROR" });
+  });
+
+  it("throws FeatureDisabledError for a disabled feature", async () => {
+    mockFetchResponse(403, { error: { code: "FEATURE_DISABLED", message: "Fitur ini sedang tidak tersedia" } });
+
+    const error = await getJson("/things", schema).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(FeatureDisabledError);
+    expect(error).toBeInstanceOf(ApiError);
   });
 
   it("posts a JSON body", async () => {

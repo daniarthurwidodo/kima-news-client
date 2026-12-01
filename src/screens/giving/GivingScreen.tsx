@@ -1,5 +1,11 @@
+import { FeatureGate } from "@/shared/components/FeatureGate";
 import { PlaceholderScreen } from "@/shared/components/PlaceholderScreen";
+import { TAB_FEATURES } from "@/shared/models/featureFlag";
 
 export function GivingScreen() {
-  return <PlaceholderScreen title="Giving" />;
+  return (
+    <FeatureGate anyOf={TAB_FEATURES.giving}>
+      <PlaceholderScreen title="Giving" />
+    </FeatureGate>
+  );
 }

@@ -30,10 +30,16 @@ async function readBody(response: Response): Promise<unknown> {
   }
 }
 
+export class FeatureDisabledError extends ApiError {}
+
+const FEATURE_DISABLED_CODE = "FEATURE_DISABLED";
+
 function toApiError(status: number, body: unknown): ApiError {
   const parsed = errorSchema.safeParse(body);
-  if (parsed.success) return new ApiError({ status, ...parsed.data.error });
-  return new ApiError({ status, code: ERROR_CODE.INTERNAL, message: SERVER_ERROR_MESSAGE });
+  if (!parsed.success) return new ApiError({ status, code: ERROR_CODE.INTERNAL, message: SERVER_ERROR_MESSAGE });
+
+  const ErrorType = parsed.data.error.code === FEATURE_DISABLED_CODE ? FeatureDisabledError : ApiError;
+  return new ErrorType({ status, ...parsed.data.error });
 }
 
 async function request<Schema extends z.ZodType>(path: string, schema: Schema, init?: RequestInit): Promise<z.output<Schema>> {

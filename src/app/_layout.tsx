@@ -8,7 +8,12 @@ import {
 } from "@expo-google-fonts/nunito";
 import { PortalHost } from "@rn-primitives/portal";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { FeatureFlagsProvider } from "@/shared/hooks/FeatureFlagsProvider";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [areFontsLoaded, fontError] = useFonts({
@@ -19,12 +24,20 @@ export default function RootLayout() {
   });
 
   // A font that fails to load falls back to the system font instead of blocking the app.
-  if (!areFontsLoaded && !fontError) return null;
+  const isReady = areFontsLoaded || Boolean(fontError);
+
+  useEffect(() => {
+    if (isReady) SplashScreen.hide();
+  }, [isReady]);
+
+  if (!isReady) return null;
 
   return (
     <>
-      <Stack screenOptions={{ headerShown: false }} />
-      <PortalHost />
+      <FeatureFlagsProvider>
+        <Stack screenOptions={{ headerShown: false }} />
+        <PortalHost />
+      </FeatureFlagsProvider>
       <StatusBar style="dark" />
     </>
   );
