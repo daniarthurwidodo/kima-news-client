@@ -1,9 +1,10 @@
 import { act, renderRouter, screen, waitFor } from "expo-router/testing-library";
-import { AppState } from "react-native";
+import { AppState, Text } from "react-native";
 import TabsLayout from "@/app/(tabs)/_layout";
-import { GivingScreen } from "@/screens/giving/GivingScreen";
+import { FeatureGate } from "@/shared/components/FeatureGate";
 import { fetchFeatureFlags } from "@/shared/data/featureFlagsApi";
 import { FeatureFlagsProvider } from "@/shared/hooks/FeatureFlagsProvider";
+import { TAB_FEATURES } from "@/shared/models/featureFlag";
 
 jest.mock("@/shared/data/featureFlagsApi", () => ({ fetchFeatureFlags: jest.fn() }));
 jest.mock("@/shared/data/featureFlagsCache", () => ({
@@ -13,11 +14,16 @@ jest.mock("@/shared/data/featureFlagsCache", () => ({
 
 const TAB_LABELS = /^(Home|Community|Giving|Resources|Contacts)$/;
 const EmptyScreen = () => null;
+const GatedScreen = () => (
+  <FeatureGate anyOf={TAB_FEATURES.giving}>
+    <Text>isi layar</Text>
+  </FeatureGate>
+);
 const ROUTES = {
   "(tabs)/_layout": TabsLayout,
   "(tabs)/index": EmptyScreen,
   "(tabs)/community": EmptyScreen,
-  "(tabs)/giving": GivingScreen,
+  "(tabs)/giving": GatedScreen,
   "(tabs)/resources": EmptyScreen,
   "(tabs)/contacts": EmptyScreen,
 };

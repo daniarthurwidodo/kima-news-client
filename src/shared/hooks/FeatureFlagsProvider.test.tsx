@@ -1,10 +1,10 @@
-import { act, render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { AppState, Text } from "react-native";
 import { fetchFeatureFlags } from "@/shared/data/featureFlagsApi";
 import { readCachedFlags, writeCachedFlags } from "@/shared/data/featureFlagsCache";
 import { DEFAULT_FLAGS } from "@/shared/models/featureFlag";
 import { FeatureFlagsProvider } from "./FeatureFlagsProvider";
-import { useFeatureFlag } from "./useFeatureFlag";
+import { useFeatureFlag, useRefreshFeatureFlags } from "./useFeatureFlag";
 
 jest.mock("@/shared/data/featureFlagsApi", () => ({ fetchFeatureFlags: jest.fn() }));
 jest.mock("@/shared/data/featureFlagsCache", () => ({ readCachedFlags: jest.fn(), writeCachedFlags: jest.fn() }));
@@ -13,7 +13,8 @@ jest.mock("@/shared/lib/logger", () => ({ logger: { warn: jest.fn() } }));
 let changeAppState: (state: string) => void = () => {};
 
 function Probe() {
-  return <Text>{useFeatureFlag("persembahan") ? "giving on" : "giving off"}</Text>;
+  const refresh = useRefreshFeatureFlags();
+  return <Text onPress={refresh}>{useFeatureFlag("persembahan") ? "giving on" : "giving off"}</Text>;
 }
 
 async function renderProvider() {
@@ -66,6 +67,17 @@ describe("FeatureFlagsProvider", () => {
     await act(async () => changeAppState("background"));
     expect(fetchFeatureFlags).toHaveBeenCalledTimes(1);
     await act(async () => changeAppState("active"));
+
+    expect(await screen.findByText("giving off")).toBeOnTheScreen();
+  });
+
+  it("lets a screen ask for a refresh", async () => {
+    jest.mocked(fetchFeatureFlags).mockResolvedValue({ persembahan: true });
+    await renderProvider();
+    await waitFor(() => expect(fetchFeatureFlags).toHaveBeenCalledTimes(1));
+
+    jest.mocked(fetchFeatureFlags).mockResolvedValue({ persembahan: false });
+    await fireEvent.press(screen.getByText("giving on"));
 
     expect(await screen.findByText("giving off")).toBeOnTheScreen();
   });

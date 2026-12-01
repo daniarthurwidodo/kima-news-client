@@ -46,5 +46,5 @@ export function useFeatureFlagsSource() {
     return () => subscription.remove();
   }, [refresh]);
 
-  return { flags, isCacheRead };
+  return { flags, isCacheRead, refresh };
 }

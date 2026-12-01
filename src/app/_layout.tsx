@@ -11,6 +11,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { ToastProvider } from "@/shared/components/ToastProvider";
 import { FeatureFlagsProvider } from "@/shared/hooks/FeatureFlagsProvider";
 
 SplashScreen.preventAutoHideAsync();
@@ -35,7 +36,9 @@ export default function RootLayout() {
   return (
     <>
       <FeatureFlagsProvider>
-        <Stack screenOptions={{ headerShown: false }} />
+        <ToastProvider>
+          <Stack screenOptions={{ headerShown: false }} />
+        </ToastProvider>
         <PortalHost />
       </FeatureFlagsProvider>
       <StatusBar style="dark" />
