@@ -9,10 +9,11 @@ jest.mock("expo-router", () => ({ useRouter: () => ({ replace: jest.fn(), push: 
 jest.mock("@/screens/community/data/komselApi", () => ({ fetchKomsels: jest.fn() }));
 jest.mock("@/shared/lib/logger", () => ({ logger: { warn: jest.fn() } }));
 
+const picNamed = (name: string) => ({ name, mobileNumber: "+6281234567890" });
 const KOMSELS = [
-  { id: "2", code: "KS-02", name: "Barat Raya", pic: "Budi", location: "Jakarta Barat" },
-  { id: "1", code: "KS-01", name: "Kasih", pic: "Sari", location: "Selatan" },
-  { id: "3", code: "KS-03", name: "Timur", pic: "Andi", location: "Bekasi" },
+  { id: "2", code: "KS-02", name: "Barat Raya", pic: picNamed("Budi"), location: "Jakarta Barat" },
+  { id: "1", code: "KS-01", name: "Kasih", pic: picNamed("Sari"), location: "Selatan" },
+  { id: "3", code: "KS-03", name: "Timur", pic: null, location: "Bekasi" },
 ];
 const komselTitles = () =>
   screen.getAllByRole("heading").map((heading) => heading.props.children).filter((name) => KOMSELS.some((komsel) => komsel.name === name));
@@ -69,6 +70,14 @@ describe("CommunityScreen", () => {
     await screen.findByRole("heading", { name: "Barat Raya" });
 
     for (const value of ["KS-02", "Budi", "Jakarta Barat"]) expect(screen.getByText(value)).toBeOnTheScreen();
+  });
+
+  it("keeps a komsel whose PIC contact was deleted, without a PIC row (AC-11)", async () => {
+    await renderWithFlags(CommunityScreen);
+    await screen.findByRole("heading", { name: "Timur" });
+
+    expect(screen.getByRole("button", { name: "Buka Bekasi di Google Maps" })).toBeOnTheScreen();
+    expect(screen.getAllByRole("button", { name: /^Telepon / })).toHaveLength(2);
   });
 
   it("shows the empty state and keeps the prayer card (AC-7)", async () => {
