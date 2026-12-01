@@ -1,4 +1,4 @@
-import { formatLongDate, formatMonth, monthCells, shiftMonth, todayInAppZone } from "./date";
+import { formatLongDate, formatMonth, formatShortDate, monthCells, shiftMonth, todayInAppZone } from "./date";
 
 describe("date helpers", () => {
   it("takes today from Jakarta, not UTC", () => {
@@ -9,6 +9,11 @@ describe("date helpers", () => {
   it("formats in Indonesian", () => {
     expect(formatLongDate("2026-12-01")).toBe("Selasa, 1 Desember 2026");
     expect(formatMonth("2027-01")).toBe("Januari 2027");
+  });
+
+  it("formats a short date for cards", () => {
+    expect(formatShortDate("2026-12-01")).toBe("1 Des 2026");
+    expect(formatShortDate("2026-08-09")).toBe("9 Agu 2026");
   });
 
   it("moves between months and years", () => {

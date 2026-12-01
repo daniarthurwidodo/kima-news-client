@@ -65,6 +65,19 @@ describe("useRemoteData", () => {
     await waitFor(() => expect(result.current.data).toBe("baru"));
   });
 
+  it("does not load while disabled, then loads once it is enabled", async () => {
+    const load = jest.fn(async () => "isi");
+    const { rerender } = await renderHook(
+      (props: { enabled: boolean }) => useRemoteData("a", load, props.enabled),
+      { wrapper, initialProps: { enabled: false } },
+    );
+
+    expect(load).not.toHaveBeenCalled();
+    await rerender({ enabled: true });
+
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+  });
+
   it("drops the old data when the key changes", async () => {
     let finish: (value: string) => void = () => {};
     const values = [Promise.resolve("a"), new Promise<string>((resolve) => (finish = resolve))];

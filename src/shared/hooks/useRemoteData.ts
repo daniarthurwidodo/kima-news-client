@@ -26,8 +26,8 @@ async function settle<Data>(load: () => Promise<Data>): Promise<Answer<Data>> {
   }
 }
 
-/** Loads again when `key` changes or on `reload`. `load` may be an inline function. */
-export function useRemoteData<Data>(key: string, load: () => Promise<Data>): RemoteData<Data> {
+/** Loads again when `key` changes or on `reload`. `load` may be an inline function. `enabled` = false skips the load. */
+export function useRemoteData<Data>(key: string, load: () => Promise<Data>, enabled = true): RemoteData<Data> {
   const [attempt, setAttempt] = useState(0);
   const [answered, setAnswered] = useState<Answer<Data> & { key: string; requestKey: string }>();
   const refreshFlags = useContext(RefreshFeatureFlagsContext);
@@ -39,6 +39,7 @@ export function useRemoteData<Data>(key: string, load: () => Promise<Data>): Rem
   });
 
   useEffect(() => {
+    if (!enabled) return;
     let isStale = false;
     async function run() {
       const answer = await settle(latestLoad.current);
@@ -50,14 +51,14 @@ export function useRemoteData<Data>(key: string, load: () => Promise<Data>): Rem
     return () => {
       isStale = true;
     };
-  }, [key, requestKey, refreshFlags]);
+  }, [key, requestKey, refreshFlags, enabled]);
 
   const current = answered?.key === key ? answered : undefined;
   return {
-    data: current?.data,
-    isLoading: answered?.requestKey !== requestKey,
-    errorMessage: current?.errorMessage ?? null,
-    isUnavailable: current?.isUnavailable ?? false,
+    data: enabled ? current?.data : undefined,
+    isLoading: enabled && answered?.requestKey !== requestKey,
+    errorMessage: (enabled ? current?.errorMessage : null) ?? null,
+    isUnavailable: (enabled ? current?.isUnavailable : false) ?? false,
     reload: () => setAttempt((count) => count + 1),
   };
 }

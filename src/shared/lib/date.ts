@@ -5,6 +5,7 @@ const MONTH_NAMES = [
   "Januari", "Februari", "Maret", "April", "Mei", "Juni",
   "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ];
+const SHORT_MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const DAYS_PER_WEEK = 7;
 const MONDAY_OFFSET = 6;
 const MONTH_LENGTH = "YYYY-MM".length;
@@ -30,6 +31,11 @@ export function formatMonth(month: string): string {
 
 export function formatDate(date: string): string {
   return `${toUtcDate(date).getUTCDate()} ${formatMonth(monthOf(date))}`;
+}
+
+export function formatShortDate(date: string): string {
+  const day = toUtcDate(date);
+  return `${day.getUTCDate()} ${SHORT_MONTH_NAMES[day.getUTCMonth()]} ${day.getUTCFullYear()}`;
 }
 
 export function formatLongDate(date: string): string {
