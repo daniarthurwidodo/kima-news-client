@@ -20,7 +20,7 @@ function AccountRow({ bankName, accountNumber }: Pick<Persembahan, "bankName" | 
       <Icon as={Landmark} size={META_ICON_SIZE} className="text-text-secondary" />
       <Text className="font-nunito-semibold text-sm">{bankName}</Text>
       <Text selectable className="flex-1 font-nunito-bold text-base">{accountNumber}</Text>
-      <Button variant="ghost" size="icon" className="h-11 w-11 sm:h-11 sm:w-11" accessibilityLabel={COPY_LABEL}
+      <Button variant="ghost" size="icon" accessibilityLabel={COPY_LABEL}
         onPress={() => copyAccountNumber(accountNumber)}>
         <Icon as={Copy} size={META_ICON_SIZE} />
       </Button>

@@ -12,10 +12,9 @@ const ACTION_ICON_SIZE = 22;
 
 type ContactActionProps = { icon: LucideIcon; label: string; onPress: () => void };
 
-// h-11 w-11 keeps the tap target at 44×44 (style guide: icon-only buttons).
 function ContactAction({ icon, label, onPress }: ContactActionProps) {
   return (
-    <Button variant="ghost" size="icon" className="h-11 w-11" accessibilityLabel={label} onPress={onPress}>
+    <Button variant="ghost" size="icon" accessibilityLabel={label} onPress={onPress}>
       <Icon as={icon} size={ACTION_ICON_SIZE} className="text-brand-strong" />
     </Button>
   );

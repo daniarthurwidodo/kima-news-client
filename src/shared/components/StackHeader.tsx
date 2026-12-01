@@ -14,7 +14,7 @@ export function StackHeader({ title, action }: { title: string; action?: ReactNo
 
   return (
     <View className="flex-row items-center gap-2">
-      <Button variant="ghost" size="icon" className="h-11 w-11" accessibilityLabel="Kembali" onPress={goBack}>
+      <Button variant="ghost" size="icon" accessibilityLabel="Kembali" onPress={goBack}>
         <Icon as={ChevronLeft} size={ICON_SIZE} />
       </Button>
       <Text role="heading" numberOfLines={1} className="flex-1 text-center font-nunito-bold text-lg">
