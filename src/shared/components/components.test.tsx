@@ -4,6 +4,7 @@ import { ErrorView } from "./ErrorView";
 import { ListCard } from "./ListCard";
 import { PlaceholderScreen } from "./PlaceholderScreen";
 import { SearchBar } from "./SearchBar";
+import { Text } from "./ui/text";
 
 describe("shared components", () => {
   it("ErrorView shows the message and retries", async () => {
@@ -39,6 +40,13 @@ describe("shared components", () => {
 
     await fireEvent.press(screen.getByText("Komsel Barat"));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("ListCard puts an optional leading element before the title", async () => {
+    await render(<ListCard title="Budi" leading={<Text testID="leading">B</Text>} />);
+
+    expect(screen.getByTestId("leading")).toBeOnTheScreen();
+    expect(screen.getByText("Budi")).toBeOnTheScreen();
   });
 
   it("PlaceholderScreen names the tab", async () => {

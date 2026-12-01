@@ -1,6 +1,7 @@
 import { MessageCircle, Phone, type LucideIcon } from "lucide-react-native";
 import { View } from "react-native";
 import type { Contact } from "@/screens/contacts/models/contact";
+import { ContactAvatar } from "./ContactAvatar";
 import { ListCard } from "@/shared/components/ListCard";
 import { Button } from "@/shared/components/ui/button";
 import { Icon } from "@/shared/components/ui/icon";
@@ -24,7 +25,7 @@ export function ContactCard({ contact }: { contact: Contact }) {
   const openLink = useOpenLink();
 
   return (
-    <ListCard title={contact.name}>
+    <ListCard title={contact.name} leading={<ContactAvatar name={contact.name} photoUrl={contact.photoUrl} />}>
       <View className="flex-row items-center gap-2">
         <View className="flex-1 gap-1">
           <Text className="text-sm text-text-secondary">{contact.role}</Text>
