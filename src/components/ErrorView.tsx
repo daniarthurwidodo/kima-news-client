@@ -1,15 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
-import { colors, spacing } from "../theme";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 
-export function ErrorView({ message }: { message: string }) {
+export function ErrorView({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <View style={styles.center}>
-      <Text style={styles.message}>{message}</Text>
+    <View className="flex-1 items-center justify-center gap-4 p-4">
+      <Text className="text-center text-sm text-destructive">{message}</Text>
+      {onRetry && (
+        <Button className="h-12" onPress={onRetry}>
+          <Text>Coba lagi</Text>
+        </Button>
+      )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.lg },
-  message: { color: colors.error, textAlign: "center" },
-});

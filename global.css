@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* docs/ui-style-guide.md §6, as RGB channels so opacity modifiers work. Same names as the CMS. */
+@layer base {
+  :root {
+    --background: 248 249 251; /* #F8F9FB */
+    --foreground: 56 56 56; /* #383838 */
+    --card: 255 255 255;
+    --card-foreground: 56 56 56;
+    --popover: 255 255 255;
+    --popover-foreground: 56 56 56;
+    --primary: 34 122 106; /* #227A6A */
+    --primary-foreground: 255 255 255;
+    --secondary: 238 246 227; /* #EEF6E3 */
+    --secondary-foreground: 78 125 23; /* #4E7D17 */
+    --muted: 240 241 243; /* #F0F1F3 */
+    --muted-foreground: 107 107 107; /* #6B6B6B */
+    --accent: 238 246 227;
+    --accent-foreground: 78 125 23;
+    --destructive: 191 69 69; /* #BF4545 */
+    --destructive-foreground: 255 255 255;
+    --border: 240 241 243;
+    --input: 227 229 232; /* #E3E5E8 */
+    --ring: 138 196 63; /* #8AC43F */
+    --brand: 138 196 63;
+    --brand-strong: 78 125 23;
+    --text-secondary: 77 77 77; /* #4D4D4D */
+    --highlight: 253 124 84; /* #FD7C54 */
+    --disabled: 182 182 182; /* #B6B6B6 */
+  }
+}
