@@ -12,8 +12,8 @@ export function useHome() {
   const isResourcesEnabled = useFeatureFlag(FEATURE_FLAG.RESOURCES);
 
   const renungan = useRenungan(TODAY, isRenunganEnabled);
-  const warta = useResources(RESOURCE_TYPE.WARTA, RAIL_SIZE, isResourcesEnabled);
-  const kotbah = useResources(RESOURCE_TYPE.KOTBAH, RAIL_SIZE, isResourcesEnabled);
+  const warta = useResources(RESOURCE_TYPE.WARTA, { pageSize: RAIL_SIZE, enabled: isResourcesEnabled });
+  const kotbah = useResources(RESOURCE_TYPE.KOTBAH, { pageSize: RAIL_SIZE, enabled: isResourcesEnabled });
 
   const refresh = () => {
     renungan.reload();

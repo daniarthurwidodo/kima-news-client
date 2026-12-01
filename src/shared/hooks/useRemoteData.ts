@@ -10,11 +10,11 @@ export type RemoteData<Data> = {
   isUnavailable: boolean;
   reload: () => void;
 };
-type Answer<Data> = { data?: Data; errorMessage: string | null; isUnavailable: boolean };
+export type Answer<Data> = { data?: Data; errorMessage: string | null; isUnavailable: boolean };
 
 export const NETWORK_ERROR_MESSAGE = "Tidak bisa terhubung ke server";
 
-async function settle<Data>(load: () => Promise<Data>): Promise<Answer<Data>> {
+export async function settle<Data>(load: () => Promise<Data>): Promise<Answer<Data>> {
   try {
     return { data: await load(), errorMessage: null, isUnavailable: false };
   } catch (error) {

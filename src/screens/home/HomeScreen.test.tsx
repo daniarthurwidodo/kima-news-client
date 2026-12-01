@@ -26,7 +26,7 @@ describe("HomeScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.mocked(fetchTodayRenungan).mockResolvedValue(RENUNGAN);
-    jest.mocked(fetchResources).mockImplementation(async (type) => [resource(1, type)]);
+    jest.mocked(fetchResources).mockImplementation(async ({ type }) => ({ items: [resource(1, type)], total: 1 }));
   });
 
   it("shows the app name and today's date", async () => {
@@ -44,8 +44,8 @@ describe("HomeScreen", () => {
 
     expect(await screen.findByText("Warta Terbaru")).toBeOnTheScreen();
     expect(screen.getByText("Kotbah Terbaru")).toBeOnTheScreen();
-    expect(fetchResources).toHaveBeenCalledWith("warta", 5);
-    expect(fetchResources).toHaveBeenCalledWith("kotbah", 5);
+    expect(fetchResources).toHaveBeenCalledWith({ type: "warta", query: "", page: 1, pageSize: 5 });
+    expect(fetchResources).toHaveBeenCalledWith({ type: "kotbah", query: "", page: 1, pageSize: 5 });
     expect(await screen.findByText("Warta 1")).toBeOnTheScreen();
   });
 
@@ -58,9 +58,9 @@ describe("HomeScreen", () => {
   });
 
   it("shows an error only for the rail that failed", async () => {
-    jest.mocked(fetchResources).mockImplementation(async (type) => {
+    jest.mocked(fetchResources).mockImplementation(async ({ type }) => {
       if (type === "kotbah") throw new ApiError({ status: 500, code: "INTERNAL_ERROR", message: "Gagal memuat kotbah" });
-      return [resource(1, type)];
+      return { items: [resource(1, type)], total: 1 };
     });
     await renderWithFlags(HomeScreen);
 

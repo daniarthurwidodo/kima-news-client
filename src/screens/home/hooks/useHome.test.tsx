@@ -31,22 +31,25 @@ describe("useHome", () => {
     jest.clearAllMocks();
     flags = DEFAULT_FLAGS;
     jest.mocked(fetchTodayRenungan).mockResolvedValue(RENUNGAN);
-    jest.mocked(fetchResources).mockImplementation(async (type) => (type === "warta" ? [WARTA] : [KOTBAH]));
+    jest.mocked(fetchResources).mockImplementation(async ({ type }) => ({
+      items: type === "warta" ? [WARTA] : [KOTBAH],
+      total: 1,
+    }));
   });
 
   it("loads today's renungan and the two rails", async () => {
     const { result } = await renderHook(() => useHome(), { wrapper });
 
     await waitFor(() => expect(result.current.renungan.data).toEqual(RENUNGAN));
-    expect(fetchResources).toHaveBeenCalledWith("warta", 5);
-    expect(fetchResources).toHaveBeenCalledWith("kotbah", 5);
+    expect(fetchResources).toHaveBeenCalledWith({ type: "warta", query: "", page: 1, pageSize: 5 });
+    expect(fetchResources).toHaveBeenCalledWith({ type: "kotbah", query: "", page: 1, pageSize: 5 });
     await waitFor(() => expect(result.current.warta.data).toEqual([WARTA]));
   });
 
   it("keeps the other sections when the kotbah rail fails", async () => {
-    jest.mocked(fetchResources).mockImplementation(async (type) => {
+    jest.mocked(fetchResources).mockImplementation(async ({ type }) => {
       if (type === "kotbah") throw new ApiError({ status: 500, code: "INTERNAL_ERROR", message: "Gagal memuat" });
-      return [WARTA];
+      return { items: [WARTA], total: 1 };
     });
     const { result } = await renderHook(() => useHome(), { wrapper });
 
@@ -67,10 +70,10 @@ describe("useHome", () => {
     await waitFor(() => expect(result.current.warta.data).toEqual([WARTA]));
 
     let finishWarta: () => void = () => {};
-    jest.mocked(fetchResources).mockImplementation((type) => {
-      if (type !== "warta") return Promise.resolve([KOTBAH]);
+    jest.mocked(fetchResources).mockImplementation(({ type }) => {
+      if (type !== "warta") return Promise.resolve({ items: [KOTBAH], total: 1 });
       return new Promise((resolve) => {
-        finishWarta = () => resolve([WARTA]);
+        finishWarta = () => resolve({ items: [WARTA], total: 1 });
       });
     });
     await act(async () => result.current.refresh());
