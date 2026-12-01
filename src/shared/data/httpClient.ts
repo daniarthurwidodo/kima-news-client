@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { API_BASE_URL } from "../config";
-import { errorSchema } from "../models/http";
+import { API_BASE_URL } from "@/shared/config";
+import { errorSchema } from "@/shared/models/http";
 
 const ERROR_CODE = { INTERNAL: "INTERNAL_ERROR", INVALID_RESPONSE: "INVALID_RESPONSE" } as const;
 const SERVER_ERROR_MESSAGE = "Terjadi kesalahan pada server";

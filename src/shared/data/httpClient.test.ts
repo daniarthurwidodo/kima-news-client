@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { itemSchema } from "../models/http";
+import { itemSchema } from "@/shared/models/http";
 import { ApiError, getJson, postJson } from "./httpClient";
 
 const schema = itemSchema(z.object({ id: z.string() }));

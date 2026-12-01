@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Text } from "@/components/ui/text";
+import { Text } from "@/shared/components/ui/text";
 
 export function EmptyView({ message }: { message: string }) {
   return (

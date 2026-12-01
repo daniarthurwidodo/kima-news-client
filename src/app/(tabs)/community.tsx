@@ -1,5 +1,1 @@
-import { PlaceholderScreen } from "@/components/PlaceholderScreen";
-
-export default function CommunityTab() {
-  return <PlaceholderScreen title="Community" />;
-}
+export { CommunityScreen as default } from "@/screens/community/CommunityScreen";

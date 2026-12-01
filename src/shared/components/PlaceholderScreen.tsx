@@ -1,5 +1,5 @@
-import { ScreenContainer } from "@/components/ScreenContainer";
-import { Text } from "@/components/ui/text";
+import { ScreenContainer } from "./ScreenContainer";
+import { Text } from "@/shared/components/ui/text";
 
 export function PlaceholderScreen({ title }: { title: string }) {
   return (

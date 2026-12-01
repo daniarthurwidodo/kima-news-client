@@ -1,7 +1,7 @@
 import { Search } from "lucide-react-native";
 import { View } from "react-native";
-import { Icon } from "@/components/ui/icon";
-import { Input } from "@/components/ui/input";
+import { Icon } from "@/shared/components/ui/icon";
+import { Input } from "@/shared/components/ui/input";
 
 type SearchBarProps = { value: string; onChangeText: (value: string) => void; placeholder: string };
 

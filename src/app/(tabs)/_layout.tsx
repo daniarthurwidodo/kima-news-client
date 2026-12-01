@@ -1,8 +1,8 @@
 import { Tabs } from "expo-router";
 import { BookUser, HandHeart, House, Library, Users, type LucideIcon } from "lucide-react-native";
-import { Icon } from "@/components/ui/icon";
-import { Text } from "@/components/ui/text";
-import { cn } from "@/lib/utils";
+import { Icon } from "@/shared/components/ui/icon";
+import { Text } from "@/shared/components/ui/text";
+import { cn } from "@/shared/lib/utils";
 
 const TABS: { name: string; title: string; icon: LucideIcon }[] = [
   { name: "index", title: "Home", icon: House },

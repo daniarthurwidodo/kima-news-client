@@ -40,6 +40,19 @@ Docs: https://docs.expo.dev/eas/index.md
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
+## Architecture: screen based (required)
+
+```
+src/app/                 Expo Router routes only. A route re-exports a screen.
+src/screens/<screen>/    <Screen>Screen.tsx plus that screen's own components/, hooks/, data/, models/ (add a folder only when needed)
+src/shared/              components/ (kit in components/ui/), data/httpClient, models/, lib/, config
+```
+
+- A screen never imports from another screen. Move code to `shared/` once a second screen needs it.
+- `shared/` never imports from `screens/` or `app/` (enforced by ESLint).
+- Inside a screen folder keep the layers: data → hooks → components/screen.
+- Import across folders with `@/…`; use `./` only within the same folder.
+
 ## Test-driven development (required)
 
 Every change to behaviour follows red → green → refactor:

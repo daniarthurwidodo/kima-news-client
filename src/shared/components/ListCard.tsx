@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Pressable } from "react-native";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/shared/components/ui/card";
 
 type ListCardProps = { title: string; onPress?: () => void; children?: ReactNode };
 

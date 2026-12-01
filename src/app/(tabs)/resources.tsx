@@ -1,5 +1,1 @@
-import { PlaceholderScreen } from "@/components/PlaceholderScreen";
-
-export default function ResourcesTab() {
-  return <PlaceholderScreen title="Resources" />;
-}
+export { ResourcesScreen as default } from "@/screens/resources/ResourcesScreen";

@@ -1,5 +1,1 @@
-import { PlaceholderScreen } from "@/components/PlaceholderScreen";
-
-export default function ContactsTab() {
-  return <PlaceholderScreen title="Contacts" />;
-}
+export { ContactsScreen as default } from "@/screens/contacts/ContactsScreen";
