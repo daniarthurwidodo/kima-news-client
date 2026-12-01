@@ -12,7 +12,7 @@ export type RemoteData<Data> = {
 };
 type Answer<Data> = { data?: Data; errorMessage: string | null; isUnavailable: boolean };
 
-const NETWORK_ERROR_MESSAGE = "Tidak bisa terhubung ke server";
+export const NETWORK_ERROR_MESSAGE = "Tidak bisa terhubung ke server";
 
 async function settle<Data>(load: () => Promise<Data>): Promise<Answer<Data>> {
   try {
