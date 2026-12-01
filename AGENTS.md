@@ -39,3 +39,17 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Test-driven development (required)
+
+Every change to behaviour follows red → green → refactor:
+
+1. **Red** — write or update a test that describes the new behaviour (or reproduces the bug). Run it and confirm it fails for the expected reason.
+2. **Green** — write the minimum code to make it pass.
+3. **Refactor** — clean up with tests still green.
+
+Rules:
+- No production code without a failing test first. Bug fixes start with a test that reproduces the bug.
+- Tests live next to the code they cover as `*.test.ts` / `*.test.tsx`.
+- Mock the layer below, not the unit under test (screens mock hooks, hooks mock data, services mock repositories).
+- Run `npm test` (jest-expo) and `npx tsc --noEmit` before declaring a task done; both must pass.
