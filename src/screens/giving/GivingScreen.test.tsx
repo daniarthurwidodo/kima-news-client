@@ -10,7 +10,7 @@ jest.mock("./data/persembahanApi", () => ({ fetchPersembahans: jest.fn() }));
 jest.mock("@/shared/lib/logger", () => ({ logger: { warn: jest.fn() } }));
 
 const item = (id: string, jenis: string, sortOrder: number) => ({
-  id, jenis, sortOrder, pic: "Budi", picPhone: "+6281234567890", accountNumber: `12345678${id}`,
+  id, jenis, sortOrder, pic: { name: "Sari", mobileNumber: "+6281234567890" }, accountNumber: `12345678${id}`,
   bankName: "BCA", accountHolder: "GKI Kima",
 });
 
@@ -26,6 +26,16 @@ describe("GivingScreen", () => {
     await screen.findByText("Misi");
     const titles = screen.getAllByText(/^(Misi|Pembangunan|Zakat)$/).map((node) => node.props.children);
     expect(titles).toEqual(["Misi", "Pembangunan", "Zakat"]);
+  });
+
+  it("keeps an item whose PIC contact is gone, without its PIC row, and calls the contact's number (AC-11)", async () => {
+    const changedNumber = { name: "Sari", mobileNumber: "+6289876543210" };
+    jest.mocked(fetchPersembahans).mockResolvedValue([{ ...item("1", "Misi", 0), pic: changedNumber }, { ...item("2", "Zakat", 1), pic: null }]);
+    await renderWithFlags(GivingScreen);
+
+    expect(await screen.findByText("Zakat")).toBeOnTheScreen();
+    expect(screen.getAllByRole("button", { name: /^Telepon/ })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Telepon Sari 0898-7654-3210" })).toBeOnTheScreen();
   });
 
   it("says when there is nothing yet", async () => {
