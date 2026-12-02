@@ -4,7 +4,7 @@ import { useContacts } from "./useContacts";
 
 jest.mock("@/screens/contacts/data/contactsApi", () => ({ fetchContacts: jest.fn() }));
 
-const CONTACT = { id: "1", name: "Budi", role: "Gembala", mobileNumber: "+6281234567890" };
+const CONTACT = { id: "1", name: "Budi", role: "Gembala", mobileNumber: "+6281234567890", photoUrl: null };
 
 describe("useContacts", () => {
   it("loads the contacts", async () => {

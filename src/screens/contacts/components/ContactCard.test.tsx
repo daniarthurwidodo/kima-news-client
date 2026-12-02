@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { Linking } from "react-native";
+import { CMS_URL } from "@/shared/config";
 import { ContactCard } from "./ContactCard";
 
-const CONTACT = { id: "1", name: "Budi Santoso", role: "Gembala", mobileNumber: "+6281234567890" };
+const CONTACT = { id: "1", name: "Budi Santoso", role: "Gembala", mobileNumber: "+6281234567890", photoUrl: null };
+const WITH_PHOTO = { ...CONTACT, photoUrl: "/uploads/budi.png" };
+// The avatar is hidden from screen readers, so these queries must ask for hidden elements.
+const HIDDEN = { includeHiddenElements: true };
 const MIN_TAP_TARGET_CLASSES = ["h-11", "w-11"];
 
 describe("ContactCard", () => {
@@ -14,6 +18,39 @@ describe("ContactCard", () => {
     expect(screen.getByText("Budi Santoso")).toBeOnTheScreen();
     expect(screen.getByText("Gembala")).toBeOnTheScreen();
     expect(screen.getByText("0812-3456-7890")).toBeOnTheScreen();
+  });
+
+  it("shows initials without the title when there is no photo (AC-11)", async () => {
+    await render(<ContactCard contact={{ ...CONTACT, name: "Pdt. Daniel Situmorang" }} />);
+
+    expect(screen.getByText("DS", HIDDEN)).toBeOnTheScreen();
+    expect(screen.queryByTestId("contact-photo", HIDDEN)).toBeNull();
+  });
+
+  it("shows the photo in place of the initials (AC-13)", async () => {
+    await render(<ContactCard contact={WITH_PHOTO} />);
+
+    const photo = screen.getByTestId("contact-photo", HIDDEN);
+    expect(photo.props.source).toEqual({ uri: `${CMS_URL}/uploads/budi.png` });
+    expect(screen.queryByText("BS", HIDDEN)).toBeNull();
+  });
+
+  it("falls back to the initials when the photo cannot load", async () => {
+    await render(<ContactCard contact={WITH_PHOTO} />);
+
+    await fireEvent(screen.getByTestId("contact-photo", HIDDEN), "error");
+
+    expect(screen.getByText("BS", HIDDEN)).toBeOnTheScreen();
+    expect(screen.queryByTestId("contact-photo", HIDDEN)).toBeNull();
+  });
+
+  it("hides the avatar from screen readers", async () => {
+    await render(<ContactCard contact={CONTACT} />);
+
+    const avatar = screen.getByTestId("contact-avatar", HIDDEN);
+    expect(avatar.props.accessibilityElementsHidden).toBe(true);
+    expect(avatar.props.importantForAccessibility).toBe("no-hide-descendants");
+    expect(screen.queryByText("BS", { includeHiddenElements: false })).toBeNull();
   });
 
   it("opens the dialer with the +62 number (AC-4)", async () => {

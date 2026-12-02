@@ -7,7 +7,7 @@ import { Text } from "@/shared/components/ui/text";
 import { useOpenLink } from "@/shared/hooks/useOpenLink";
 import { formatPhone, telUrl } from "@/shared/lib/phone";
 import { useCopyAccountNumber } from "../hooks/useCopyAccountNumber";
-import type { Persembahan } from "../models/persembahan";
+import type { Persembahan, PersembahanPic } from "../models/persembahan";
 
 const META_ICON_SIZE = 16;
 const COPY_LABEL = "Salin nomor rekening";
@@ -28,18 +28,18 @@ function AccountRow({ bankName, accountNumber }: Pick<Persembahan, "bankName" | 
   );
 }
 
-function PicRow({ pic, picPhone }: Pick<Persembahan, "pic" | "picPhone">) {
+function PicRow({ pic }: { pic: PersembahanPic }) {
   const openLink = useOpenLink();
-  const displayPhone = formatPhone(picPhone);
+  const displayPhone = formatPhone(pic.mobileNumber);
 
   return (
     <View className="flex-row flex-wrap items-center gap-x-4">
       <View className="flex-row items-center gap-2">
         <Icon as={UserRound} size={META_ICON_SIZE} className="text-text-secondary" />
-        <Text className="text-xs font-nunito-semibold text-text-secondary">{pic}</Text>
+        <Text className="text-xs font-nunito-semibold text-text-secondary">{pic.name}</Text>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Telepon ${pic} ${displayPhone}`}
-        className="h-11 flex-row items-center gap-2" onPress={() => openLink(telUrl(picPhone))}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Telepon ${pic.name} ${displayPhone}`}
+        className="h-11 flex-row items-center gap-2" onPress={() => openLink(telUrl(pic.mobileNumber))}>
         <Icon as={Phone} size={META_ICON_SIZE} className="text-brand-strong" />
         <Text className="text-xs font-nunito-semibold text-brand-strong">{displayPhone}</Text>
       </Pressable>
@@ -52,7 +52,7 @@ export function PersembahanCard({ persembahan }: { persembahan: Persembahan }) {
     <ListCard title={persembahan.jenis}>
       <AccountRow bankName={persembahan.bankName} accountNumber={persembahan.accountNumber} />
       <Text className="text-xs text-text-secondary">{`a.n. ${persembahan.accountHolder}`}</Text>
-      <PicRow pic={persembahan.pic} picPhone={persembahan.picPhone} />
+      {persembahan.pic && <PicRow pic={persembahan.pic} />}
     </ListCard>
   );
 }

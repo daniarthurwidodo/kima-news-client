@@ -29,5 +29,13 @@
     --text-secondary: 179 179 179;
     --highlight: 29 185 84; /* featured renungan card */
     --disabled: 83 83 83; /* #535353 */
+    /* Contact avatars (07 §7). White text on each: teal 5.17, green 4.92, blue 6.54, purple 6.72, orange 5.43, pink 6.09 (WCAG, min 4.5). */
+    --avatar-foreground: 255 255 255;
+    --avatar-teal: 34 122 106; /* #227A6A */
+    --avatar-green: 78 125 23; /* #4E7D17 */
+    --avatar-blue: 47 95 152; /* #2F5F98 */
+    --avatar-purple: 107 76 154; /* #6B4C9A */
+    --avatar-orange: 166 83 20; /* #A65314 */
+    --avatar-pink: 162 62 110; /* #A23E6E */
   }
 }

@@ -9,7 +9,9 @@ jest.mock("expo-router", () => ({ useRouter: () => ({ replace: jest.fn() }) }));
 jest.mock("@/screens/contacts/data/contactsApi", () => ({ fetchContacts: jest.fn() }));
 jest.mock("@/screens/contacts/data/churchProfileApi", () => ({ fetchChurchProfile: jest.fn() }));
 
-const contact = (id: string, name: string) => ({ id, name, role: "Pengurus", mobileNumber: "+6281234567890" });
+const contact = (id: string, name: string) => ({
+  id, name, role: "Pengurus", mobileNumber: "+6281234567890", photoUrl: null,
+});
 const PROFILE = {
   name: "Gereja Kima", logoUrl: null, address: null, mapsUrl: null, youtubeUrl: null, instagramUrl: null,
   facebookUrl: null, websiteUrl: null, whatsappNumber: null,
