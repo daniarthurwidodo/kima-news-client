@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
 import { FeatureGate } from "@/shared/components/FeatureGate";
 import { LoadingView } from "@/shared/components/LoadingView";
 import { RemoteContent } from "@/shared/components/RemoteContent";
@@ -8,8 +8,8 @@ import { ResourceCard } from "@/shared/components/ResourceCard";
 import { ScreenContainer } from "@/shared/components/ScreenContainer";
 import { SearchBar } from "@/shared/components/SearchBar";
 import { Text } from "@/shared/components/ui/text";
-import { Tabs, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
 import { useResources } from "@/shared/hooks/useResources";
+import { cn } from "@/shared/lib/utils";
 import { TAB_FEATURES } from "@/shared/models/featureFlag";
 import { RESOURCE_TYPE, ResourceType } from "@/shared/models/resource";
 import { useDebouncedSearch } from "./hooks/useDebouncedSearch";
@@ -42,7 +42,7 @@ function ResourceList({ type, label }: { type: ResourceType; label: string }) {
               data={items}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => <ResourceCard resource={item} />}
-              contentContainerClassName="gap-3"
+              contentContainerClassName="gap-4 py-2"
               onEndReached={() => void resources.loadMore()}
               onEndReachedThreshold={PAGE_END_THRESHOLD}
               ListFooterComponent={resources.isLoadingMore ? <LoadingView /> : undefined}
@@ -64,15 +64,24 @@ function ResourcesContent() {
       <Text role="heading" className="font-nunito-extrabold text-2xl">
         Resources
       </Text>
-      <Tabs value={selected} onValueChange={(value) => setSelected(toResourceType(value))}>
-        <TabsList>
-          {TABS.map((tab) => (
-            <TabsTrigger key={tab.type} value={tab.type}>
-              <Text>{tab.label}</Text>
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <View className="flex-row gap-2">
+        {TABS.map((tab) => {
+          const isSelected = tab.type === selected;
+          return (
+            <Pressable
+              key={tab.type}
+              accessibilityRole="button"
+              accessibilityState={{ selected: isSelected }}
+              onPress={() => setSelected(tab.type)}
+              className={cn("rounded-full px-4 py-1.5", isSelected ? "bg-foreground" : "bg-secondary")}
+            >
+              <Text className={cn("font-nunito-semibold text-sm", isSelected ? "text-background" : "text-secondary-foreground")}>
+                {tab.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
       <ResourceList key={selected} type={selected} label={selectedLabel} />
     </ScreenContainer>
   );

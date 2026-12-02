@@ -19,11 +19,11 @@ export function SectionRail({ label, type, rail }: SectionRailProps) {
   const openAll = () => router.push({ pathname: "/(tabs)/resources", params: { type } });
 
   return (
-    <View className="gap-2">
+    <View className="gap-3">
       <View className="flex-row items-center justify-between">
-        <Text className="font-nunito-bold text-lg">{`${label} Terbaru`}</Text>
+        <Text className="font-nunito-extrabold text-2xl">{`${label} Terbaru`}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={`Lihat semua ${label}`} onPress={openAll}>
-          <Text className="font-nunito-semibold text-sm text-brand-strong">{SEE_ALL_LABEL}</Text>
+          <Text className="font-nunito-bold text-xs uppercase tracking-wider text-muted-foreground">{SEE_ALL_LABEL}</Text>
         </Pressable>
       </View>
       <RemoteContent remote={rail}>
@@ -33,6 +33,8 @@ export function SectionRail({ label, type, rail }: SectionRailProps) {
           ) : (
             <FlatList
               horizontal
+              className="-mx-4"
+              contentContainerClassName="px-4"
               data={resources}
               keyExtractor={(resource) => resource.id}
               renderItem={({ item }) => <ResourceCard resource={item} variant="compact" />}

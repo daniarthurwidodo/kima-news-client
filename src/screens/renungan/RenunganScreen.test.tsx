@@ -43,6 +43,7 @@ describe("RenunganScreen", () => {
 
     const image = await screen.findByLabelText("Gambar renungan");
     expect(image.props.source.uri).toMatch(/\/uploads\/a\.png$/);
+    expect(image.props.style).toMatchObject({ aspectRatio: 16 / 9 });
   });
 
   it("offers the calendar when today has none", async () => {

@@ -19,6 +19,15 @@ describe("RenunganFeaturedCard", () => {
     expect(screen.getByText("Renungan Hari Ini")).toBeOnTheScreen();
     expect(screen.getByText("Kasih Setia")).toBeOnTheScreen();
     expect(screen.getByText("Yohanes 3:16")).toBeOnTheScreen();
+    expect(screen.queryByLabelText("Gambar renungan")).toBeNull();
+  });
+
+  it("shows the renungan image when there is one", async () => {
+    await renderWithFlags(() => <RenunganFeaturedCard renungan={{ ...RENUNGAN, imageUrl: "/uploads/a.jpg" }} />);
+
+    const image = screen.getByLabelText("Gambar renungan");
+    expect(image.props.source.uri).toMatch(/\/uploads\/a\.jpg$/);
+    expect(image.props.style).toMatchObject({ aspectRatio: 16 / 9 });
   });
 
   it("opens the renungan screen when tapped", async () => {

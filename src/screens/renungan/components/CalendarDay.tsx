@@ -29,7 +29,9 @@ export function CalendarDay({ date, isMarked, isSelected, isToday, isFuture, onS
         isSelected && "bg-brand",
       )}
     >
-      <Text className={cn("text-sm", !isEnabled && "text-muted-foreground")}>{Number(date.slice(-2))}</Text>
+      <Text className={cn("text-sm", !isEnabled && "text-muted-foreground", isSelected && "text-primary-foreground")}>
+        {Number(date.slice(-2))}
+      </Text>
       <View className={cn("h-1.5 w-1.5 rounded-full", isEnabled && "bg-brand-strong")} />
     </Pressable>
   );

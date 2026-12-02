@@ -5,6 +5,7 @@ import { Text } from "@/shared/components/ui/text";
 import { useFeatureFlags } from "@/shared/hooks/useFeatureFlag";
 import { useLeaveHiddenTab } from "@/shared/hooks/useLeaveHiddenTab";
 import { cn } from "@/shared/lib/utils";
+import { THEME_COLORS } from "@/shared/lib/themeColors";
 import { DEFAULT_FLAGS, FeatureFlagKey, isAnyEnabled, TAB_FEATURES } from "@/shared/models/featureFlag";
 
 type Tab = { name: string; title: string; icon: LucideIcon; features?: FeatureFlagKey[] };
@@ -21,7 +22,7 @@ const TAB_ICON_SIZE = 24;
 const HIDDEN_TAB_OPTIONS = { tabBarItemStyle: { display: "none" as const } };
 
 function tabColor(isFocused: boolean) {
-  return isFocused ? "text-brand-strong" : "text-text-secondary";
+  return isFocused ? "text-foreground" : "text-text-secondary";
 }
 
 function tabOptions({ title, icon }: Tab) {
@@ -50,7 +51,12 @@ export default function TabsLayout() {
   });
 
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarStyle: { backgroundColor: THEME_COLORS.background, borderTopColor: THEME_COLORS.border },
+      }}
+    >
       {TABS.map((tab) => (
         <Tabs.Screen
           key={tab.name}

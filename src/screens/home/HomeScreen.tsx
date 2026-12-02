@@ -1,6 +1,5 @@
-import { RefreshControl, ScrollView } from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
 import { RemoteContent } from "@/shared/components/RemoteContent";
-import { ScreenContainer } from "@/shared/components/ScreenContainer";
 import { Text } from "@/shared/components/ui/text";
 import { RESOURCE_TYPE } from "@/shared/models/resource";
 import { HomeHeader } from "./components/HomeHeader";
@@ -17,10 +16,11 @@ function HomeContent() {
   const hasContent = isRenunganEnabled || isResourcesEnabled;
 
   return (
-    <ScreenContainer>
+    <View className="flex-1 bg-background">
       <HomeHeader />
       <ScrollView
-        contentContainerClassName="gap-3 pb-6"
+        className="flex-1"
+        contentContainerClassName="gap-6 px-4 pb-8 pt-4"
         refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={refresh} />}
       >
         {isRenunganEnabled && (
@@ -36,7 +36,7 @@ function HomeContent() {
         )}
         {!hasContent && <Text className="text-center text-sm text-muted-foreground">{NO_CONTENT_MESSAGE}</Text>}
       </ScrollView>
-    </ScreenContainer>
+    </View>
   );
 }
 

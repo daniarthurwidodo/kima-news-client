@@ -41,7 +41,7 @@ export default function RootLayout() {
         </ToastProvider>
         <PortalHost />
       </FeatureFlagsProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
     </>
   );
 }

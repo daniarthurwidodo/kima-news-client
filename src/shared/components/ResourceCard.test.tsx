@@ -25,4 +25,10 @@ describe("ResourceCard", () => {
 
     expect(open).toHaveBeenCalledWith("https://youtu.be/abc123XYZ_-");
   });
+
+  it("shows a placeholder when the thumbnail is empty", async () => {
+    await render(<ResourceCard resource={{ ...RESOURCE, thumbnailUrl: "" }} />);
+
+    expect(screen.getByTestId("resource-placeholder")).toBeOnTheScreen();
+  });
 });
